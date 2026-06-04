@@ -1,0 +1,38 @@
+<view class="page home">
+  <view class="notice">
+    本平台仅支持学习互助，反对一切违反校规校纪行为
+  </view>
+
+  <view class="search-row">
+    <input class="search" placeholder="搜索课程、地点、资料或描述" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="loadTasks" />
+    <button class="search-btn" bindtap="loadTasks">搜索</button>
+  </view>
+
+  <scroll-view class="tabs" scroll-x>
+    <view class="tab {{currentType === '' ? 'active' : ''}}" data-type="" bindtap="changeType">全部</view>
+    <view wx:for="{{categories}}" wx:key="key" class="tab {{currentType === item.key ? 'active' : ''}}" data-type="{{item.key}}" bindtap="changeType">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="task-list">
+    <view wx:if="{{!loading && tasks.length === 0}}" class="empty">暂无需求，去发布第一个互助吧</view>
+    <view wx:for="{{tasks}}" wx:key="_id" class="card task-card" data-id="{{item._id}}" bindtap="goDetail">
+      <view class="task-head">
+        <text class="title">{{item.title}}</text>
+        <text class="reward">¥{{item.reward}}</text>
+      </view>
+      <view class="meta">
+        <text class="tag">{{item.typeName}}</text>
+        <text>{{item.statusText}}</text>
+      </view>
+      <view class="desc">{{item.description}}</view>
+      <view class="foot">
+        <text>{{item.courseName || '校园互助'}}</text>
+        <text>{{item.time}}</text>
+      </view>
+      <view class="foot">
+        <text>{{item.location || '线上'}}</text>
+        <text>{{item.publisherName}}</text>
+      </view>
+    </view>
+  </view>
+</view>

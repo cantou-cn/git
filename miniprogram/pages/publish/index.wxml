@@ -1,0 +1,56 @@
+<view class="page publish">
+  <view class="notice">本平台仅支持学习互助，反对一切违反校规校纪行为</view>
+
+  <view class="card form">
+    <view class="field">
+      <text class="label">标题</text>
+      <input placeholder="例如：帮忙整理高数课堂笔记" value="{{form.title}}" data-field="title" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">类型</text>
+      <picker range="{{categories}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker">{{categories[typeIndex].name}}</view>
+      </picker>
+    </view>
+
+    <view class="field" wx:if="{{form.type !== 'errand'}}">
+      <text class="label">课程名</text>
+      <input placeholder="请输入课程名" value="{{form.courseName}}" data-field="courseName" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">时间</text>
+      <input placeholder="例如：周三 14:00-16:00" value="{{form.time}}" data-field="time" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">地点/线上</text>
+      <input placeholder="例如：图书馆二楼 / 线上" value="{{form.location}}" data-field="location" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">报酬</text>
+      <input type="digit" placeholder="请输入金额" value="{{form.reward}}" data-field="reward" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">联系方式</text>
+      <input placeholder="微信号/手机号/站内留言备注" value="{{form.contact}}" data-field="contact" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">描述</text>
+      <textarea placeholder="说明需求、交付方式和注意事项" value="{{form.description}}" data-field="description" bindinput="onInput" maxlength="500" />
+    </view>
+
+    <checkbox-group bindchange="onAgreeChange">
+      <label class="agree">
+        <checkbox value="agree" checked="{{agreed}}" color="#1F8A70" />
+        <text>我确认需求仅用于学习互助或校园生活服务，不涉及替考、作弊等违规行为</text>
+      </label>
+    </checkbox-group>
+
+    <button class="primary-btn submit" loading="{{submitting}}" bindtap="submit">发布需求</button>
+  </view>
+</view>

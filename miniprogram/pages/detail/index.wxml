@@ -1,0 +1,61 @@
+<view class="page detail" wx:if="{{loading}}">
+  <view class="loading-card card">
+    <view class="spinner"></view>
+    <text>正在加载需求...</text>
+  </view>
+</view>
+
+<view class="page detail" wx:elif="{{task}}">
+  <view class="card hero">
+    <view class="head">
+      <text class="title">{{task.title}}</text>
+      <text class="reward">¥{{task.reward}}</text>
+    </view>
+    <view class="meta">
+      <text class="tag">{{task.typeName}}</text>
+      <text>{{task.statusText}}</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="row" wx:if="{{task.courseName}}">
+      <text class="key">课程</text>
+      <text class="value">{{task.courseName}}</text>
+    </view>
+    <view class="row">
+      <text class="key">时间</text>
+      <text class="value">{{task.time}}</text>
+    </view>
+    <view class="row">
+      <text class="key">地点/线上</text>
+      <text class="value">{{task.location || '线上'}}</text>
+    </view>
+    <view class="row">
+      <text class="key">发布者</text>
+      <text class="value">{{task.publisherName}}</text>
+    </view>
+    <view class="desc">{{task.description}}</view>
+  </view>
+
+  <view class="card section" wx:if="{{order}}">
+    <view class="row">
+      <text class="key">订单状态</text>
+      <text class="value">{{order.statusText}}</text>
+    </view>
+    <view class="actions">
+      <button class="ghost-btn" wx:if="{{canStart}}" data-status="doing" bindtap="updateStatus">开始进行</button>
+      <button class="primary-btn" wx:if="{{canComplete}}" data-status="completed" bindtap="updateStatus">标记完成</button>
+      <button class="ghost-btn danger-btn" wx:if="{{canCancel}}" data-status="cancelled" bindtap="updateStatus">取消订单</button>
+    </view>
+  </view>
+
+  <view class="actions bottom">
+    <button class="primary-btn" wx:if="{{canAccept}}" loading="{{accepting}}" bindtap="acceptTask">接单</button>
+    <button class="ghost-btn" bindtap="contactPublisher">联系发布者</button>
+    <button class="ghost-btn danger-btn" bindtap="openReport">举报/投诉</button>
+  </view>
+</view>
+
+<view class="page" wx:else>
+  <view class="empty">需求不存在或已下架</view>
+</view>

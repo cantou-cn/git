@@ -1,0 +1,48 @@
+.tip {
+  color: #607086;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.seg {
+  display: flex;
+  margin: 24rpx 0;
+  padding: 8rpx;
+  border-radius: 8px;
+  background: #eaf0f6;
+}
+
+.seg-item {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #607086;
+  font-size: 28rpx;
+}
+
+.seg-item.active {
+  background: #ffffff;
+  color: #1f8a70;
+  font-weight: 700;
+}
+
+.item {
+  margin-bottom: 18rpx;
+}
+
+.item-title {
+  margin-bottom: 12rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #152238;
+}
+
+.desc {
+  margin: 16rpx 0;
+  color: #3d4b5c;
+  font-size: 26rpx;
+  line-height: 1.5;
+}

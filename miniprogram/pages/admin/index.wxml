@@ -1,0 +1,26 @@
+<view class="page admin-page">
+  <view class="card tip">管理端用于查看需求、下架违规内容、处理投诉。管理员权限请在云函数中配置。</view>
+
+  <view class="seg">
+    <view class="seg-item {{tab === 'tasks' ? 'active' : ''}}" data-tab="tasks" bindtap="switchTab">需求</view>
+    <view class="seg-item {{tab === 'reports' ? 'active' : ''}}" data-tab="reports" bindtap="switchTab">投诉</view>
+  </view>
+
+  <view wx:if="{{tab === 'tasks'}}">
+    <view wx:for="{{tasks}}" wx:key="_id" class="card item">
+      <view class="item-title">{{item.title}}</view>
+      <view class="muted">{{item.statusText}} · {{item.publisherName || '同学'}}</view>
+      <view class="desc">{{item.description}}</view>
+      <button class="ghost-btn danger-btn" data-id="{{item._id}}" bindtap="removeTask">下架违规内容</button>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view wx:for="{{reports}}" wx:key="_id" class="card item">
+      <view class="item-title">{{item.reason}}</view>
+      <view class="muted">任务：{{item.taskTitle || item.taskId}}</view>
+      <view class="muted">状态：{{item.status}}</view>
+      <button class="ghost-btn" data-id="{{item.taskId}}" bindtap="goDetail">查看需求</button>
+    </view>
+  </view>
+</view>

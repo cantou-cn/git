@@ -1,0 +1,36 @@
+<view class="page mine">
+  <view class="card profile">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{profileForm.avatarUrl || user.avatarUrl || '/images/avatar.png'}}" mode="aspectFill" />
+    </button>
+    <view class="profile-main">
+      <text class="name">{{user.nickName || '校园同学'}}</text>
+      <text class="muted">信用分 {{user.creditScore || 100}}</text>
+      <text class="role">{{user.role === 'admin' ? '管理员' : '普通用户'}}</text>
+    </view>
+  </view>
+
+  <view class="card login-panel">
+    <view class="field">
+      <text class="label">微信昵称</text>
+      <input class="nickname-input" type="nickname" placeholder="点击填写微信昵称" value="{{profileForm.nickName}}" bindinput="onNicknameInput" />
+    </view>
+    <button class="primary-btn save-profile" loading="{{savingProfile}}" bindtap="saveWechatProfile">保存微信资料</button>
+  </view>
+
+  <view class="seg">
+    <view class="seg-item {{tab === 'published' ? 'active' : ''}}" data-tab="published" bindtap="switchTab">我发布的</view>
+    <view class="seg-item {{tab === 'accepted' ? 'active' : ''}}" data-tab="accepted" bindtap="switchTab">我接的</view>
+  </view>
+
+  <view wx:if="{{items.length === 0}}" class="empty">暂无记录</view>
+  <view wx:for="{{items}}" wx:key="_id" class="card item" data-id="{{item.taskId || item._id}}" bindtap="goDetail">
+    <view class="item-head">
+      <text class="item-title">{{item.title || item.taskTitle}}</text>
+      <text class="tag">{{item.statusText}}</text>
+    </view>
+    <view class="item-meta">{{item.typeName || '互助'}} · {{item.time || item.createdAtText}}</view>
+  </view>
+
+  <button class="ghost-btn admin" bindtap="goAdmin">管理端</button>
+</view>
